@@ -2,15 +2,15 @@ import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
-// The parser fetches `libpg-query.wasm` from beside its own script, so the
-// build has to emit it there under that exact name.
+// The parser fetches `libpg-query.wasm` relative to the page, so the build
+// has to emit it at the site root under that exact name.
 const parserWasm = (): Plugin => ({
   name: 'parser-wasm',
   apply: 'build',
   generateBundle() {
     this.emitFile({
       type: 'asset',
-      fileName: 'assets/libpg-query.wasm',
+      fileName: 'libpg-query.wasm',
       source: readFileSync('node_modules/libpg-query/wasm/libpg-query.wasm'),
     });
   },
