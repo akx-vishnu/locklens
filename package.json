@@ -1,0 +1,50 @@
+{
+  "name": "locklens",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "See which locks a PostgreSQL migration takes, and watch queries queue up behind it, before you run it.",
+  "homepage": "https://locklens.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akx-vishnu/locklens.git"
+  },
+  "keywords": [
+    "postgresql",
+    "migrations",
+    "database",
+    "locks",
+    "zero-downtime",
+    "devtools"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "oxlint src",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-condensed": "^5.3.1",
+    "libpg-query": "^18.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.2.0",
+    "oxlint": "^1.97.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
