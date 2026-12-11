@@ -13,7 +13,7 @@
 | Agent permission rule tester | 4 | 4 | 2 | 3 | 4 | 17 |
 | Agent trace viewer | 4 | 2 | 4 | 3 | 3 | 16 |
 
-**Hard bug:** the production build had no `.wasm` file in it. libpg-query locates its binary at run time, so the bundler never saw it and dev mode would have hidden the problem. Fix: import the binary by URL and pass the bytes to `loadModule`.
+**Hard bug:** the production build had no `.wasm` file in it, because libpg-query locates its binary at run time and the bundler never sees it. Passing the bytes by hand still left the library's own start-up fetch returning 404 on the live site. Fix: a small Vite plugin emits the binary beside the script under the exact name the library asks for.
 
 **Not tested:** no local browser preview (the dev server was not approved in this run). UI behaviour is covered by Testing Library tests, and the live deployment was checked in the browser.
 

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { analyze, SqlError } from '../core/analyze';
 import type { Analysis } from '../core/types';
-import { loadParser } from './loadParser';
 
 export interface AnalysisState {
   /** Last good result; kept while the SQL is half typed. */
@@ -15,7 +14,7 @@ export function useAnalysis(sql: string): AnalysisState {
   useEffect(() => {
     let stale = false;
     const timer = setTimeout(() => {
-      loadParser().then(() => analyze(sql)).then(
+      analyze(sql).then(
         (analysis) => !stale && setState({ analysis, error: null }),
         (error: unknown) => {
           if (stale) return;

@@ -3,8 +3,6 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 
-// jsdom has no fetch for local assets, so the parser loads itself from disk.
-vi.mock('./loadParser', () => ({ loadParser: () => Promise.resolve() }));
 
 afterEach(() => {
   cleanup();
