@@ -16,13 +16,13 @@ export function Timeline({ sim, now }: { sim: Scenario; now: number }) {
       <div className="track-label">Migration</div>
       <div className="track">
         {sim.waiting.map((w) => (
-          <span key={`w${w.from}`} className="bar wanting" style={{ left: `${x(w.from) / 10}%`, width: `${(x(w.to) - x(w.from)) / 10}%` }}>
-            waiting for lock
+          <span key={`w${w.from}`} title="waiting for lock" className="bar wanting" style={{ left: `${x(w.from) / 10}%`, width: `${(x(w.to) - x(w.from)) / 10}%` }}>
+            {x(w.to) - x(w.from) > 180 ? 'waiting for lock' : ''}
           </span>
         ))}
         {sim.holding.map((h) => (
           <span key={`h${h.from}`} className="bar holding" title={h.mode} style={{ left: `${x(h.from) / 10}%`, width: `${(x(h.to) - x(h.from)) / 10}%` }}>
-            {h.mode}
+            {x(h.to) - x(h.from) > 180 ? h.mode : ''}
           </span>
         ))}
         <span className="playhead" style={{ left: `${x(now) / 10}%` }} />
